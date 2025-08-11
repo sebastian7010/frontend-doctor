@@ -1,0 +1,232 @@
+:host {
+    --primary: #1e6be3;
+    /* azul para hover/active */
+    --ink: #0f172a;
+    /* texto principal (oscuro) */
+    --muted: #334155;
+    /* texto secundario */
+    --border: rgba(0, 0, 0, .06);
+    --shadow: 0 6px 18px rgba(2, 6, 23, .06);
+}
+
+
+/* Barra fija blanca */
+
+.navbar {
+    /* antes: position: sticky; top: 0; */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* o width: 100% */
+    z-index: 1000;
+    /* súbelo si queda por debajo de algo */
+    background: #fff;
+    /* ya lo tienes */
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+
+/* Layout: menú izq | brand der */
+
+.navbar__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* BRAND derecha */
+
+.brand {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    user-select: none;
+    padding: 4px 6px;
+    border-radius: 10px;
+    transition: transform .16s ease, background-color .2s ease;
+    color: var(--ink);
+    &:hover {
+        transform: translateY(-1px);
+        background: rgba(0, 0, 0, .03);
+    }
+}
+
+.brand__logo {
+    background-image: url('/frontend-gr/src/app/assets/Captura desde 2025-08-10 19-28-29.png');
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.brand__text {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: var(--ink);
+}
+
+
+/* MENÚ izquierda (desktop) */
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    /* visible ≥ 992px */
+    li {
+        display: inline-block;
+    }
+    .link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 12px;
+        margin-right: 4px;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+        transition: color .2s ease, transform .14s ease;
+        /* subrayado animado */
+        &::after {
+            content: "";
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 6px;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform .22s ease;
+            border-radius: 2px;
+        }
+        &:hover {
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+        &:hover::after {
+            transform: scaleX(1);
+        }
+        &.active {
+            color: var(--primary);
+        }
+        &.active::after {
+            transform: scaleX(1);
+        }
+    }
+}
+
+
+/* HAMBURGUESA (solo móvil) */
+
+.hamburger {
+    justify-self: start;
+    width: 42px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform .14s ease, box-shadow .2s ease, background-color .2s ease;
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+    }
+    span {
+        width: 18px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+        display: block;
+    }
+}
+
+
+/* MENÚ MÓVIL */
+
+.mobile {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height .28s ease, opacity .25s ease, border-top-color .2s ease;
+    background: #fff;
+    border-top: 1px solid transparent;
+    &.open {
+        max-height: 260px;
+        opacity: 1;
+        border-top-color: var(--border);
+    }
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 10px 16px 14px;
+        display: grid;
+        gap: 8px;
+    }
+    .link {
+        position: relative;
+        display: block;
+        padding: 12px 6px;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+        border-radius: 10px;
+        transition: background-color .2s ease, color .2s ease;
+        &::after {
+            content: "";
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            bottom: 8px;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform .22s ease;
+            border-radius: 2px;
+        }
+        &:hover {
+            color: var(--primary);
+            background: rgba(0, 0, 0, .03);
+        }
+        &:hover::after {
+            transform: scaleX(1);
+        }
+        &.active {
+            color: var(--primary);
+        }
+        &.active::after {
+            transform: scaleX(1);
+        }
+    }
+}
+
+
+/* BREAKPOINT */
+
+@media (min-width: 992px) {
+    .hamburger {
+        display: none;
+    }
+    .menu {
+        display: block;
+    }
+    .mobile {
+        display: none;
+    }
+}

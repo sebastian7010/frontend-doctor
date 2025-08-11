@@ -1,0 +1,23 @@
+<footer class="footer" role="contentinfo">
+    <div class="footer__container">
+        <!-- Columna izquierda: navegación/acciones -->
+        <nav class="links" aria-label="Acciones del sitio">
+            <a class="link" routerLink="/admin">Admin</a>
+            <a class="link" href="mailto:grimorioDR@gmail.com" rel="noopener">Contacto</a>
+            <span class="mail">grimorioDR&#64;gmail.com</span>
+        </nav>
+
+        <!-- Columna centro: aviso -->
+        <div class="disclaimer">
+            Todo lo que está publicado aquí debe ser tomado con cautela y precaución. Consulte a su médico de cabecera, ya que los artículos publicados son escritos por un estudiante de medicina con fines de repaso y aprendizaje.
+        </div>
+
+        <!-- Columna derecha: copy + subir -->
+        <div class="actions">
+            <span class="copy">© {{ year }} tolentinosftw</span>
+            <button class="btn-subir" type="button" (click)="subir()" aria-label="Volver arriba">
+          <span class="arrow">↑</span> Subir
+        </button>
+        </div>
+    </div>
+</footer>

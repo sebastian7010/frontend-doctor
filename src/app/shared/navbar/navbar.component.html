@@ -1,0 +1,35 @@
+<nav class="navbar" role="navigation">
+    <div class="navbar__container">
+        <!-- Menú (izquierda) -->
+        <button class="hamburger" type="button" aria-label="Abrir menú" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+
+        <ul class="menu">
+            <li>
+                <a class="link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
+            </li>
+            <li>
+                <a class="link" routerLink="/categorias" routerLinkActive="active" (click)="closeMenu()">Categorías</a>
+            </li>
+            <li>
+                <a class="link" routerLink="/articulos" routerLinkActive="active" (click)="closeMenu()">Artículos</a>
+            </li>
+        </ul>
+
+        <!-- Brand (derecha) -->
+        <a class="brand" routerLink="/" (click)="closeMenu()">
+            <img class="brand__logo" src="/frontend-gr/src/app/assets/Captura desde 2025-08-10 19-28-29.png" alt="Logo" />
+            <span class="brand__text">El Grimorio del Doctor</span>
+        </a>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile" [class.open]="menuOpen">
+        <ul (click)="closeMenu()">
+            <li><a class="link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a></li>
+            <li><a class="link" routerLink="/categorias" routerLinkActive="active">Categorías</a></li>
+            <li><a class="link" routerLink="/articulos" routerLinkActive="active">Artículos</a></li>
+        </ul>
+    </div>
+</nav>

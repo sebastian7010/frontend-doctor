@@ -1,0 +1,109 @@
+<header class="topbar" role="banner">
+    <div class="brand">
+        <span class="logo" aria-hidden="true">🛠️</span>
+        <span class="title">Admin Dashboard</span>
+    </div>
+
+    <button class="btn btn-outline logout" type="button" (click)="onLogout()" aria-label="Cerrar sesión">
+      <span class="icon" aria-hidden="true">⇦</span>
+      <span class="text">Cerrar sesión</span>
+    </button>
+</header>
+
+<main class="container" role="main">
+    <section class="card">
+        <div class="card-header">
+            <h2 class="card-title">Crear artículo</h2>
+            <p class="card-subtitle">Completa los campos requeridos. La imagen es opcional.</p>
+        </div>
+
+        <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <!-- Título -->
+            <div class="field">
+                <label for="title" class="label">Título</label>
+                <input id="title" class="input" type="text" placeholder="Título del artículo" formControlName="title" autocomplete="off" required [attr.aria-invalid]="(f['title'].invalid && (f['title'].dirty || f['title'].touched)) ? 'true' : 'false'" />
+                <div class="error" *ngIf="f['title'].invalid && (f['title'].dirty || f['title'].touched)" role="alert">
+                    <span *ngIf="f['title'].errors?.['required']">El título es obligatorio.</span>
+                    <span *ngIf="f['title'].errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+                </div>
+            </div>
+
+            <!-- Contenido -->
+            <div class="field">
+                <label for="content" class="label">Contenido</label>
+                <textarea id="content" class="textarea" rows="8" placeholder="Escribe el contenido..." formControlName="content" required [attr.aria-invalid]="(f['content'].invalid && (f['content'].dirty || f['content'].touched)) ? 'true' : 'false'"></textarea>
+                <div class="error" *ngIf="f['content'].invalid && (f['content'].dirty || f['content'].touched)" role="alert">
+                    <span *ngIf="f['content'].errors?.['required']">El contenido es obligatorio.</span>
+                    <span *ngIf="f['content'].errors?.['minlength']">Debe tener al menos 10 caracteres.</span>
+                </div>
+            </div>
+
+            <!-- Categoría -->
+            <div class="field">
+                <label class="label">Categoría</label>
+                <div class="category-grid">
+                    <select class="select" [value]="categoryChoice" (change)="onCategoryChange($event)" aria-label="Selecciona una categoría">
+              <option value="" disabled>Selecciona...</option>
+              <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+              <option value="custom">Personalizada…</option>
+            </select>
+
+                    <input class="input" type="text" placeholder="Categoría personalizada" [disabled]="categoryChoice !== 'custom'" formControlName="category" required [attr.aria-invalid]="(f['category'].invalid && (f['category'].dirty || f['category'].touched)) ? 'true' : 'false'"
+                    />
+                </div>
+                <div class="error" *ngIf="f['category'].invalid && (f['category'].dirty || f['category'].touched)" role="alert">
+                    <span>La categoría es obligatoria.</span>
+                </div>
+            </div>
+
+            <!-- Imagen (URL, opcional - legado) -->
+            <div class="field">
+                <label for="imageUrl" class="label">URL de imagen (opcional)</label>
+                <input id="imageUrl" class="input" type="url" placeholder="https://..." formControlName="imageUrl" inputmode="url" autocomplete="off" />
+                <div class="preview">
+                    <div class="preview-frame" [class.invalid]="imagePreviewUrl && !hasValidImage">
+                        <img *ngIf="imagePreviewUrl && hasValidImage; else emptyImage" [src]="imagePreviewUrl" alt="Previsualización de la imagen del artículo" loading="lazy" />
+                        <ng-template #emptyImage>
+                            <div class="placeholder" aria-hidden="true">Sin imagen</div>
+                        </ng-template>
+                    </div>
+                    <small class="hint">Se acepta una URL http/https. Si no proporcionas una, se mostrará un espacio en blanco.</small>
+                </div>
+            </div>
+
+            <!-- NUEVO: Imágenes desde archivo (múltiples) -->
+            <div class="field">
+                <label for="images" class="label">Imágenes (puedes seleccionar varias)</label>
+
+                <input id="images" type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+
+                <!-- Previsualizaciones -->
+                <div class="img-previews" *ngIf="imagePreviews.length">
+                    <figure class="img-preview" *ngFor="let src of imagePreviews; let i = index">
+                        <img [src]="src" alt="previsualización {{ i + 1 }}" />
+                        <button type="button" class="img-remove" (click)="removeFile(i)" aria-label="Quitar imagen">✕</button>
+                    </figure>
+                </div>
+
+                <small class="hint">Acepta: jpg, png, webp, gif, etc. (image/*). Puedes subir varias.</small>
+            </div>
+
+            <!-- Acciones -->
+            <div class="actions">
+                <button type="button" class="btn btn-outline" (click)="onReset()">Limpiar</button>
+                <button type="submit" class="btn btn-primary" [disabled]="submitting || form.invalid">
+            <span class="spinner" *ngIf="submitting" aria-hidden="true"></span>
+            {{ submitting ? 'Guardando…' : 'Crear artículo' }}
+          </button>
+            </div>
+            <!-- Dropzone -->
+            <div class="dropzone" (click)="imagesInput.click()" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" [class.dragover]="isDragOver">
+                Arrastra y suelta imágenes aquí o <span class="link">haz clic para elegir</span>
+            </div>
+
+            <!-- tu input existente: solo añade #imagesInput -->
+            <input #imagesInput id="images" type="file" accept="image/*" multiple (change)="onFilesSelected($event)" />
+
+        </form>
+    </section>
+</main>

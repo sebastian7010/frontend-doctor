@@ -1,0 +1,84 @@
+<app-notice-entry></app-notice-entry>
+
+<section class="home">
+    <div class="topbar">
+        <div class="search-wrap">
+            <input type="search" class="search" placeholder="Buscar artículos por título o contenido…" [(ngModel)]="searchTerm" (input)="onSearchTermChange()" aria-label="Buscar artículos" />
+        </div>
+
+        <div class="cats">
+            <button type="button" class="cats__btn" (click)="toggleCategories()
+        " [attr.aria-expanded]="categoryOpen ? 'true' : 'false'" aria-haspopup="true" aria-controls="cats-menu">
+        <span class="arrow" [class.open]="categoryOpen">▾</span>
+      </button>
+
+            <div id="cats-menu" class="cats__menu" *ngIf="categoryOpen">
+                <button type="button" class="cats__item" [class.active]="selectedCategory === 'all'" (click)="selectCategory('all')">
+          Todos
+        </button>
+
+                <button type="button" class="cats__item" *ngFor="let c of categories" [class.active]="isActiveCat(c)" (click)="selectCategory(c)">
+          {{ c }}
+        </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="state" *ngIf="loading">Cargando artículos…</div>
+    <div class="state error" *ngIf="!loading && error">{{ error }}</div>
+
+    <div class="cards" *ngIf="!loading && !error">
+        <figure class="card" *ngFor="let a of articles" (click)="openArticle(a)">
+            <span class="card__badge">
+        {{ (a.category || 'General') | titlecase }}
+        <span
+  class="card__count"
+  *ngIf="(a.imageUrls?.length || 0) > 1"
+>
+  +{{ (a.imageUrls?.length || 0) - 1 }}
+</span>
+
+            </span>
+
+            <!-- Imagen de portada de la card -->
+            <div class="card__cover" [style.backgroundImage]="getCardImage(a) ? 'url(' + getCardImage(a) + ')' : null" aria-hidden="true"></div>
+
+            <figcaption class="card__title">{{ a.title }}</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" *ngIf="selected" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__dialog" (click)="$event.stopPropagation()">
+        <header class="modal__header">
+            <h3 class="modal__title" id="modalTitle">{{ selected.title }}</h3>
+            <button class="modal__close" type="button" (click)="closeModal()" aria-label="Cerrar">×</button>
+        </header>
+
+        <div class="modal__content">
+            <!-- GALERÍA: muestra todas las imágenes del artículo -->
+            <ng-container *ngIf="imagesOfSelected().length as n">
+                <div class="gallery">
+                    <!-- imagen principal -->
+                    <img class="image-viewer" [src]="imagesOfSelected()[currentImg]" [alt]="selected.title" (click)="$event.stopPropagation()" />
+
+                    <!-- controles -->
+                    <button type="button" class="g-nav g-prev" (click)="prevImg($event)" aria-label="Anterior">‹</button>
+                    <button type="button" class="g-nav g-next" (click)="nextImg($event)" aria-label="Siguiente">›</button>
+
+                    <!-- miniaturas -->
+                    <div class="g-thumbs" *ngIf="n > 1">
+                        <button type="button" class="g-thumb" *ngFor="let src of imagesOfSelected(); let i = index" [class.active]="i === currentImg" (click)="selectImg(i, $event)" [style.backgroundImage]="'url(' + src + ')'" [attr.aria-label]="'Seleccionar imagen ' + (i + 1)"></button>
+                    </div>
+
+                </div>
+            </ng-container>
+
+            <article class="text-viewer">
+                <h4>{{ selected.title }}</h4>
+                <div class="text-viewer__content" [innerHTML]="selected.content"></div>
+            </article>
+        </div>
+    </div>
+</div>

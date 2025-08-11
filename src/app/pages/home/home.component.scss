@@ -1,0 +1,578 @@
+/* =========================
+   Home - Tema blanco + verde (premium)
+   Drop-in para home.component.scss
+   ========================= */
+
+ :host {
+    /* Layout */
+    --nav-h: 64px;
+    /* altura del navbar global (cámbialo si tu nav mide distinto) */
+    --topbar-h: 64px;
+    /* altura de la barra buscadora */
+    --gap: 16px;
+    --radius: 16px;
+    /* Colores */
+    --bg: #ffffff;
+    --ink: #0b1220;
+    --muted: #667085;
+    --border: #e7edf3;
+    --primary: #1e6be3;
+    /* verde principal */
+    --primary-600: #1e6be3;
+    /* shade */
+    --primary-50: #ecfdf5;
+    /* tint */
+    /* Sombras premium */
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 20px rgba(16, 24, 40, .06);
+    --shadow-hover: 0 2px 6px rgba(16, 24, 40, .08), 0 16px 32px rgba(16, 24, 40, .08);
+    display: block;
+    color: var(--ink);
+    background: /* retícula sutil premium */
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(2, 20, 6, 0.26) 38px 39px), repeating-linear-gradient(90deg, transparent 0 38px, rgba(2, 20, 6, 0.233) 38px 39px), var(--bg);
+    /* Reservar espacio para nav fijo + topbar fija */
+    padding-top: calc(var(--nav-h) + var(--topbar-h) + 16px);
+}
+
+
+/* =========================
+     TOP BAR fija (buscador + categorías)
+     ========================= */
+
+.topbar {
+    position: fixed;
+    top: var(--nav-h);
+    /* queda justo debajo del nav fijo */
+    left: 0;
+    right: 0;
+    z-index: 80;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    height: var(--topbar-h);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--gap);
+    padding: 10px 16px;
+    /* Contenedor centrado opcional (sin cambiar HTML) */
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.search-wrap {
+    display: grid;
+    align-items: center;
+}
+
+.search {
+    width: 100%;
+    max-width: 780px;
+    height: 48px;
+    padding: 0 14px 0 44px;
+    /* espacio para icono */
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='9' cy='9' r='6' stroke='%23667085' stroke-width='2'/%3E%3Cpath d='M13.5 13.5L18 18' stroke='%23667085' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 14px 50%, #fff;
+    color: var(--ink);
+    font-weight: 600;
+    transition: box-shadow .18s ease, border-color .18s ease, transform .12s ease, background-color .18s ease;
+    &::placeholder {
+        color: #98a2b3;
+    }
+    &:hover {
+        transform: translateY(-1px);
+    }
+    &:focus {
+        border-color: rgba(34, 197, 94, .35);
+        box-shadow: 0 10px 28px rgba(34, 197, 94, .14);
+        background-color: #fff;
+    }
+}
+
+
+/* Categorías */
+
+.cats {
+    position: relative;
+    justify-self: end;
+}
+
+.cats__btn {
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+        background: #f8fafc;
+    }
+    .arrow {
+        margin-left: 8px;
+        display: inline-block;
+        transition: transform .18s ease;
+    }
+    .arrow.open {
+        transform: rotate(180deg);
+    }
+}
+
+.cats__menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 240px;
+    max-height: 60vh;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    display: grid;
+    gap: 6px;
+}
+
+.cats__item {
+    text-align: left;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: #fff;
+    color: var(--muted);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, transform .12s ease, border-color .18s ease;
+    &:hover {
+        background: #f8fafc;
+        color: var(--primary);
+        transform: translateY(-1px);
+        border-color: var(--border);
+    }
+    &.active {
+        color: var(--primary-600);
+        background: var(--primary-50);
+        border-color: rgba(34, 197, 94, .25);
+    }
+}
+
+
+/* Estados */
+
+.state {
+    padding: 16px 0 8px;
+    text-align: center;
+    color: var(--muted);
+    &.error {
+        color: #b91c1c;
+    }
+}
+
+
+/* =========================
+     GRID DE CARDS (imagenes a full-card)
+     ========================= */
+
+
+/* ====== Tamaño mayor + flex cómodo (Opción B) ====== */
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    /* espacio entre cards */
+    padding: 12px;
+    /* separación interna del contenedor */
+}
+
+
+/* Cada card (tu <figure>) */
+
+.cards .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    flex: 1 1 340px;
+    /* ancho base (más grande = más ancha) */
+    height: 280px;
+    /* alto de la tarjeta; o usa: aspect-ratio: 16/9; */
+    margin: 0;
+    /* reset del <figure> */
+    background: #0b0f1e;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    transform: translateY(0) scale(1);
+    transition: transform 220ms cubic-bezier(.2, .8, .2, 1), box-shadow 220ms ease;
+    will-change: transform;
+}
+
+
+/* La “imagen” cubre toda la card (usas background-image en .card__cover) */
+
+.cards .card__cover {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+    transition: transform 400ms cubic-bezier(.2, .8, .2, 1);
+    will-change: transform;
+}
+
+
+/* Título y badge sobre la imagen */
+
+.cards .card__title,
+.cards .card__badge {
+    position: relative;
+    z-index: 1;
+}
+
+.cards .card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.cards .card__title {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+    font-weight: 800;
+}
+
+
+/* ====== Hover con “salto” ====== */
+
+.cards .card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .45);
+    animation: card-bounce 450ms cubic-bezier(.2, .8, .2, 1) both;
+    /* overshoot suave */
+}
+
+.cards .card:hover .card__cover {
+    transform: scale(1.08);
+}
+
+
+/* Accesibilidad: mismo efecto con teclado */
+
+.cards .card:focus-visible {
+    outline: 0;
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .45), 0 0 0 3px rgba(122, 245, 255, .35) inset;
+}
+
+
+/* Animación de rebote sutil */
+
+@keyframes card-bounce {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    55% {
+        transform: translateY(-12px) scale(1.03);
+    }
+    100% {
+        transform: translateY(-8px) scale(1.01);
+    }
+}
+
+
+/* Respeta usuarios que prefieren menos animación */
+
+@media (prefers-reduced-motion: reduce) {
+    .cards .card,
+    .cards .card__cover {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+/* =========================
+     MODAL (ajuste de estética)
+     ========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 12, .45);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    z-index: 1000;
+}
+
+.modal__dialog {
+    width: min(1000px, 96vw);
+    max-height: 92vh;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(2, 6, 23, .28);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+
+.modal__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.modal__close {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 10px;
+    width: 36px;
+    height: 32px;
+    cursor: pointer;
+    transition: transform .14s ease, box-shadow .18s ease, background-color .18s ease;
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+        background: #f8fafc;
+    }
+}
+
+.modal__content {
+    padding: 0;
+    overflow: auto;
+    background: #fff;
+}
+
+
+/* Imagen en modal: grande y limpia */
+
+.image-viewer {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    background: #fff;
+}
+
+.text-viewer {
+    padding: 16px;
+    color: var(--ink);
+    h4 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 800;
+    }
+    .text-viewer__content {
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 16px;
+        color: var(--muted);
+    }
+}
+
+
+/* =========================
+     Responsive
+     ========================= */
+
+@media (max-width: 900px) {
+     :host {
+        --topbar-h: 56px;
+    }
+    .topbar {
+        grid-template-columns: 1fr auto;
+        padding: 8px 12px;
+    }
+    .search {
+        height: 44px;
+    }
+    .cats__btn {
+        height: 44px;
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+    .search {
+        max-width: 100%;
+    }
+    .cards {
+        gap: 12px;
+    }
+}
+
+
+/* ====== Badge de categoría en cards ====== */
+
+.card {
+    position: relative;
+    /* asegurar referencia para el badge */
+}
+
+.card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    /* Estética premium verde */
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--primary), var(--primary-600));
+    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1;
+    /* No bloquear el click de la tarjeta */
+    pointer-events: none;
+    /* Manejo de nombres largos */
+    max-width: calc(100% - 20px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* Opcional: badge con ícono redondito al inicio (descomenta si te gusta)
+  .card__badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    opacity: .9;
+  }
+  */
+
+
+/* Opcional: versión “glass” sobre imágenes muy claras (alternativa de estilo)
+  .card__badge--glass {
+    color: #065f46;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e6f5ec;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+  }
+  */
+
+
+/* ===== Galería en modal ===== */
+
+.gallery {
+    position: relative;
+}
+
+.image-viewer {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .25);
+}
+
+.g-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(2px);
+}
+
+.g-prev {
+    left: 8px;
+}
+
+.g-next {
+    right: 8px;
+}
+
+.g-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.g-thumb {
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    opacity: .75;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+    transition: transform .15s ease, opacity .15s ease;
+}
+
+.g-thumb:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.g-thumb.active {
+    opacity: 1;
+    outline: 2px solid #7af5ff;
+}
+
+
+/* accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .g-thumb {
+        transition: none;
+    }
+}
+
+.card__count {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0b0f1e;
+    background: #7af5ff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+}

@@ -1,0 +1,261 @@
+/* =========================
+   Login - Tema claro blanco + verde (premium)
+   Drop-in para login.component.scss (Angular)
+   ========================= */
+
+
+/* ====== Tokens ====== */
+
+:host {
+    /* Paleta base */
+    --bg: #ffffff;
+    --ink: #0b1220;
+    /* texto principal */
+    --muted: #667085;
+    /* texto secundario */
+    --line: #e7edf3;
+    /* bordes */
+    --card-bg: #ffffff;
+    /* tarjeta */
+    --placeholder: #98a2b3;
+    /* Verdes (marca) */
+    --green-400: #34d399;
+    --green-500: #22c55e;
+    --green-600: #16a34a;
+    --green-200: #bbf7d0;
+    --ring: rgba(34, 197, 94, 0.18);
+    /* Estados */
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --danger-border: #fecaca;
+    /* Sombras premium */
+    --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 20px rgba(16, 24, 40, 0.06);
+    --shadow-hover: 0 2px 6px rgba(16, 24, 40, 0.08), 0 16px 32px rgba(16, 24, 40, 0.08);
+}
+
+
+/* ====== Helpers ====== */
+
+@mixin focus-ring($c: var(--ring)) {
+    outline: none;
+    box-shadow: 0 0 0 1px #ffffff, 0 0 0 4px $c;
+}
+
+@keyframes floatUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes softGlow {
+    0% {
+        opacity: .22;
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        opacity: .32;
+        transform: translate(6px, -6px) scale(1.04);
+    }
+    100% {
+        opacity: .22;
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ====== Lienzo ====== */
+
+ :host {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding: 24px;
+    color: var(--ink);
+    background: /* patrón sutil tipo retícula */
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(2, 20, 6, 0.025) 38px 39px), repeating-linear-gradient(90deg, transparent 0 38px, rgba(2, 20, 6, 0.02) 38px 39px), radial-gradient(800px 600px at 10% 5%, rgba(34, 197, 94, 0.06), transparent 60%), radial-gradient(700px 500px at 90% 15%, rgba(187, 247, 208, 0.35), transparent 60%), var(--bg);
+}
+
+
+/* ====== Tarjeta ====== */
+
+.login-form {
+    width: min(92vw, 420px);
+    padding: 30px 26px;
+    border-radius: 18px;
+    position: relative;
+    overflow: clip;
+    /* Fondo + borde degradado verde muy sutil */
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, linear-gradient(180deg, rgba(187, 247, 208, 0.9), rgba(34, 197, 94, 0.3), rgba(187, 247, 208, 0.9)) border-box;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-1);
+    transform: translateY(6px);
+    animation: floatUp 600ms cubic-bezier(.2, .8, .2, 1) forwards;
+    /* halo verde premium */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -40% -15% auto -15%;
+        height: 60%;
+        background: radial-gradient(closest-side, rgba(52, 211, 153, 0.18), transparent 70%);
+        filter: blur(20px);
+        pointer-events: none;
+        animation: softGlow 12s ease-in-out infinite;
+    }
+    &:hover {
+        box-shadow: var(--shadow-hover);
+    }
+}
+
+
+/* ====== Título ====== */
+
+h2 {
+    margin: 2px 4px 22px;
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #0a0f1a;
+    line-height: 1.15;
+    position: relative;
+    /* subrayado degradado premium */
+    &::after {
+        content: "";
+        display: block;
+        height: 4px;
+        width: 64px;
+        margin-top: 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--green-400), var(--green-600));
+    }
+}
+
+
+/* ====== Campos ====== */
+
+label {
+    display: block;
+    margin: 0 2px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    input {
+        width: 100%;
+        margin-top: 6px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        transition: border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease, background-color 150ms ease;
+        &::placeholder {
+            color: var(--placeholder);
+        }
+        &:hover {
+            border-color: #d5dde6;
+            background-color: #ffffff;
+        }
+        &:focus {
+            @include focus-ring();
+            border-color: var(--green-500);
+            transform: translateY(-1px);
+        }
+        &:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+            background-color: #f9fafb;
+        }
+    }
+}
+
+
+/* ====== Botón ====== */
+
+button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 14px;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: .3px;
+    cursor: pointer;
+    background: linear-gradient(100deg, var(--green-500), var(--green-600));
+    background-size: 180% 100%;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 18px rgba(34, 197, 94, 0.28);
+    transition: transform 120ms ease, box-shadow 180ms ease, background-position 280ms ease;
+    &:hover {
+        transform: translateY(-1px);
+        background-position: 100% 0;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 28px rgba(34, 197, 94, 0.35);
+    }
+    &:active {
+        transform: translateY(0);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 18px rgba(34, 197, 94, 0.28);
+    }
+    &[disabled] {
+        opacity: .8;
+        cursor: not-allowed;
+        filter: grayscale(.15);
+    }
+}
+
+
+/* ====== Estados / Mensajes ====== */
+
+p {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+
+/* Error (sobrescribe inline crimson si existiera) */
+
+p[style*="crimson"],
+p.error {
+    color: var(--danger) !important;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    padding: 8px 10px;
+    border-radius: 10px;
+}
+
+
+/* Loading */
+
+p.loading {
+    color: var(--ink);
+}
+
+
+/* ====== Accesibilidad ====== */
+
+ :focus-visible {
+    @include focus-ring();
+}
+
+
+/* ====== Responsive ====== */
+
+@media (max-width: 480px) {
+    .login-form {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+    h2 {
+        margin-bottom: 16px;
+    }
+}

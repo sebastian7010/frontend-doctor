@@ -1,0 +1,428 @@
+/* ===============================
+   Estilo tipo periódico
+   =============================== */
+
+
+/* Paleta y tipografía base */
+
+:host {
+    --paper: #f7f3e6;
+    /* papel marfil */
+    --ink: #111111;
+    /* tinta negra */
+    --ink-70: #3b3b3b;
+    /* gris texto secundario */
+    --rule: #cfc8b3;
+    /* regla (línea) suave */
+    --rule-strong: #b9b197;
+    --accent: #111111;
+    /* acento negro para botones */
+    display: block;
+    min-height: 100dvh;
+    color: var(--ink);
+    background: radial-gradient(1200px 800px at 50% 20%, rgba(0, 0, 0, 0.02), transparent 70%), linear-gradient(transparent 60px, rgba(0, 0, 0, 0.015) 60px), var(--paper);
+    font-family: Georgia, "Times New Roman", Times, serif;
+    line-height: 1.5;
+}
+
+
+/* Masthead (cabecera de periódico) */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 3px solid var(--ink);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .brand {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 10px;
+        .logo {
+            font-size: 18px;
+            line-height: 1;
+        }
+        .title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: clamp(18px, 2.2vw, 24px);
+            /* simulación de tracking de titulares */
+        }
+    }
+    .logout .text {
+        display: none;
+    }
+    @media (min-width: 480px) {
+        .logout .text {
+            display: inline;
+        }
+    }
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+
+/* Tarjeta con apariencia de papel impreso */
+
+.card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6) inset, 0 8px 20px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    &-header {
+        padding: 20px 20px 0;
+        border-bottom: 1px solid var(--rule-strong);
+        background: repeating-linear-gradient( 90deg, transparent, transparent 7px, rgba(0, 0, 0, 0.015) 7px, rgba(0, 0, 0, 0.015) 8px);
+    }
+    &-title {
+        margin: 0 0 6px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: clamp(16px, 2vw, 20px);
+    }
+    &-subtitle {
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: var(--ink-70);
+        font-variant: small-caps;
+        letter-spacing: 0.04em;
+    }
+}
+
+
+/* Formulario a dos columnas “modulares” cuando hay espacio */
+
+.form {
+    padding: 20px;
+    display: grid;
+    gap: 18px;
+}
+
+@media (min-width: 920px) {
+    .form {
+        grid-template-columns: 1fr 1fr;
+    }
+    /* Hacer que ciertas filas ocupen ancho completo para equilibrio visual */
+    .field:nth-child(1),
+    .field:nth-child(2),
+    .actions {
+        grid-column: 1 / -1;
+    }
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--rule);
+}
+
+.label {
+    font-size: 13px;
+    color: var(--ink-70);
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+}
+
+
+/* Inputs austeros, como formularios impresos */
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    border-radius: 2px;
+    border: 1px solid var(--rule-strong);
+    background: #fffaf0;
+    color: var(--ink);
+    padding: 10px 12px;
+    outline: none;
+    transition: box-shadow 120ms ease, border-color 120ms ease, background-color 120ms ease;
+    &:focus {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15);
+        background: #fffdf6;
+    }
+    &::placeholder {
+        color: #8a8679;
+    }
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 160px;
+    /* Drop cap visual si comienza con texto (ornamental) */
+}
+
+
+/* Grid de categoría (selector + personalizada) */
+
+.category-grid {
+    display: grid;
+    gap: 10px;
+}
+
+@media (min-width: 640px) {
+    .category-grid {
+        grid-template-columns: 260px 1fr;
+    }
+}
+
+
+/* Errores como notas a pie */
+
+.error {
+    font-size: 12px;
+    color: #7f1d1d;
+    /* granate tinta */
+    background: rgba(127, 29, 29, 0.06);
+    border: 1px solid rgba(127, 29, 29, 0.25);
+    padding: 6px 8px;
+    border-radius: 2px;
+}
+
+
+/* Previsualización con marco fotográfico */
+
+.preview {
+    display: grid;
+    gap: 8px;
+    .preview-frame {
+        border: 1px solid var(--rule-strong);
+        border-radius: 2px;
+        overflow: hidden;
+        background: #fffdf6;
+        position: relative;
+        &::before {
+            content: "Foto";
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: #7c7767;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2px 4px;
+            border: 1px solid var(--rule);
+        }
+        &.invalid {
+            border-color: #7f1d1d;
+            box-shadow: inset 0 0 0 1px rgba(127, 29, 29, 0.35);
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f4efe2;
+            filter: contrast(1.02) saturate(0.98);
+        }
+        .placeholder {
+            display: grid;
+            place-items: center;
+            height: 180px;
+            color: #8b866f;
+            background: repeating-linear-gradient( 45deg, #f2ecdc, #f2ecdc 10px, #efe8d5 10px, #efe8d5 20px);
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+    }
+    .hint {
+        color: #6f6a58;
+        font-size: 12px;
+    }
+}
+
+
+/* Botones en alto contraste (negro/blanco) */
+
+.btn {
+    --bg: #fff;
+    --bd: var(--ink);
+    --fg: var(--ink);
+    --bg-hover: #f1f0e8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 2px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--bd);
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    &:hover {
+        background: var(--bg-hover);
+    }
+    &-outline {
+        --bg: transparent;
+        --fg: var(--ink);
+        --bg-hover: #f4f1e6;
+    }
+    &-primary {
+        --bg: var(--accent);
+        --fg: #ffffff;
+        --bg-hover: #000000;
+    }
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 3px double var(--rule-strong);
+}
+
+
+/* Spinner minimalista estilo tinta */
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(17, 17, 17, 0.25);
+    border-top-color: rgba(17, 17, 17, 0.8);
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Pequeñas reglas decorativas como en columnas de periódico */
+
+.rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, var(--rule-strong) 10%, var(--rule) 50%, var(--rule-strong) 90%, transparent 100%);
+}
+
+
+/* === Editor rich text (respeta estilos pegados) === */
+
+.rich-editor {
+    min-height: 240px;
+    border: 1px solid var(--rule-strong);
+    background: #fffdf6;
+    padding: 12px 14px;
+    outline: none;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.03) inset;
+    &:focus {
+        box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15) inset;
+        border-color: var(--ink);
+    }
+    /* Espaciado básico sin forzar tamaños */
+    p {
+        margin: 0 0 0.7em;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 0.6em 0 0.4em;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+    }
+    ul,
+    ol {
+        margin: 0.4em 0 0.7em 1.2em;
+    }
+    blockquote {
+        margin: 0.8em 0;
+        padding-left: 1em;
+        border-left: 3px solid var(--rule-strong);
+        color: #4c493e;
+    }
+    a {
+        color: inherit;
+        text-decoration: underline;
+    }
+}
+
+
+/* === Cuerpo del artículo (render final) === */
+
+.article-body {
+    border: 1px solid var(--rule);
+    background: #fffdf6;
+    padding: 16px 18px;
+    border-radius: 2px;
+    /* Mantener estilos pegados: no sobreescalar; solo espaciados y tipografía de periódico */
+    p {
+        margin: 0 0 0.8em;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 0.7em 0 0.4em;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+    }
+    ul,
+    ol {
+        margin: 0.4em 0 0.8em 1.2em;
+    }
+    blockquote {
+        margin: 0.9em 0;
+        padding-left: 1em;
+        border-left: 3px solid var(--rule-strong);
+        color: #4c493e;
+    }
+    a {
+        color: inherit;
+        text-decoration: underline;
+    }
+}
+
+.dropzone {
+    margin-top: 10px;
+    padding: 18px;
+    border: 2px dashed rgba(2, 6, 23, .2);
+    border-radius: 14px;
+    text-align: center;
+    color: #334155;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, transform .15s ease;
+    user-select: none;
+}
+
+.dropzone:hover {
+    transform: translateY(-1px);
+}
+
+.dropzone.dragover {
+    background: #eef6ff;
+    border-color: #1e6be3;
+    color: #1e6be3;
+}
+
+.dropzone .link {
+    text-decoration: underline;
+    font-weight: 700;
+    cursor: pointer;
+}

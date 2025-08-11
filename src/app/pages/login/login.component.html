@@ -1,0 +1,32 @@
+<form (ngSubmit)="onSubmit()" class="login-form">
+    <h2>Iniciar sesión</h2>
+
+    <label>
+      Usuario
+      <input
+        type="text"
+        name="username"
+        [ngModel]="username()"
+        (ngModelChange)="username.set($event)"
+        required
+        autocomplete="username"
+        placeholder="tu_usuario" />
+    </label>
+
+    <label>
+      Contraseña
+      <input
+        type="password"
+        name="password"
+        [ngModel]="password()"
+        (ngModelChange)="password.set($event)"
+        required
+        autocomplete="current-password"
+        placeholder="••••••••" />
+    </label>
+
+    <button type="submit" [disabled]="loading()">Entrar</button>
+
+    <p *ngIf="loading()">Verificando...</p>
+    <p *ngIf="error()" style="color:crimson">{{ error() }}</p>
+</form>
